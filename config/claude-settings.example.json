@@ -1,0 +1,19 @@
+{
+  "enabledMcpjsonServers": ["visionclaude"],
+  "permissions": {
+    "defaultMode": "dontAsk",
+    "allow": [
+      "mcp__visionclaude__reply",
+      "mcp__visionclaude__edit_message"
+    ],
+    "deny": [
+      "Bash",
+      "Write",
+      "Edit",
+      "NotebookEdit",
+      "WebFetch",
+      "Task",
+      "Agent"
+    ]
+  }
+}

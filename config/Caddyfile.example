@@ -1,0 +1,16 @@
+# Filtering proxy in front of the VisionClaude channel server (loopback only).
+# Why: the channel server answers /token to any loopback peer; a tailnet TCP forwarder (Tailscale userspace mode)
+# or any reverse proxy on the same host makes every remote device look like loopback.
+#   channel server:  127.0.0.1:18790   (VISIONCLAUDE_HOST=127.0.0.1)
+#   this proxy:      127.0.0.1:18791   -> tailnet :18790 via tailscale-serve.example.json
+# WebSocket (/ws) passes through reverse_proxy unchanged. Do not log query strings: the token may be sent as ?token=.
+{
+    admin off
+}
+
+http://127.0.0.1:18791 {
+    bind 127.0.0.1
+    @blocked path /token /token/* /local-ip /send-sms
+    respond @blocked 404
+    reverse_proxy 127.0.0.1:18790
+}
